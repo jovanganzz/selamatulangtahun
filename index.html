@@ -1,0 +1,337 @@
+\<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Ara — Pink Little Universe 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Sakura Sparkles & Confetti Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span class="pulse-dot"></span>
+      <span>ARA'S SWEET EIGHTEEN 🎀</span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-top-video" class="glass-btn" type="button">
+        <span>🎬</span>
+        <span>Recap Video</span>
+      </button>
+      <button id="btn-audio-toggle" class="glass-btn" type="button">
+        <span id="audio-icon">🔇</span>
+        <span id="audio-label">BGM</span>
+      </button>
+      <button id="btn-open-studio" class="glass-btn pink-outline" type="button">
+        <span>⚙️ Studio</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="universe-container">
+    <!-- CHAPTER 1: BIRTHDAY RECAP VIDEO PLAYER -->
+    <section id="chapter-video" class="chapter">
+      <span class="eyebrow">CHAPTER 01 • BIRTHDAY RECAP</span>
+      <h1 id="hero-name" class="hero-title">ARA SWEET 18</h1>
+      <p id="hero-subtitle" class="hero-subtitle">
+        Sebelum lanjut ke kejutan lainnya, tonton dulu video recap spesial buat kamu ini ya!
+      </p>
+
+      <div class="recap-stage">
+        <div id="recap-frame" class="recap-frame">
+          <div class="coquette-bow top-bow">
+            <span></span><span></span>
+          </div>
+          <span class="recap-tag">REC ● ARA'S RECAP</span>
+
+          <!-- Video Recap Utama (Otomatis ambil dari assets/recap.mp4) -->
+          <video id="recap-video" playsinline preload="metadata" controls>
+            <source src="hbd ara.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Preview Animasi Otomatis jika file assets/recap.mp4 belum ditaruh -->
+          <canvas id="recap-fallback-canvas" width="540" height="340" class="hidden"></canvas>
+
+          <!-- Tombol Play Overlay di Tengah Frame -->
+          <button id="btn-play-recap-overlay" class="video-play-overlay" type="button" aria-label="Play Video Recap">
+            <span class="play-circle">▶</span>
+            <span class="play-text">Play Video Recap</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-cta-group">
+        <button id="btn-main-play-video" class="primary-cta" type="button">
+          <span>🎬 Play Video Recap</span>
+        </button>
+        <button id="btn-skip-chapter" class="glass-btn" type="button">
+          <span>Lanjut ke Chapter 2 ↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: FLOATING WISH ORBS -->
+    <section id="chapter-orbs" class="chapter reveal-section">
+      <span class="eyebrow">CHAPTER 02 • LITTLE NOTES</span>
+      <h2 class="section-title">Pecahin Gelembungnya ✨</h2>
+      <p class="section-desc">Tap kelima bubble pink di bawah ini satu-satu buat buka catatan kecil buat kamu >.<</p>
+
+      <div class="orbs-arena" id="orbs-arena">
+        <button class="wish-orb" data-orb="0" style="left: 18%; top: 26%;">🎀</button>
+        <button class="wish-orb" data-orb="1" style="left: 76%; top: 22%;">🍓</button>
+        <button class="wish-orb" data-orb="2" style="left: 48%; top: 46%;">✨</button>
+        <button class="wish-orb" data-orb="3" style="left: 22%; top: 72%;">🌷</button>
+        <button class="wish-orb" data-orb="4" style="left: 75%; top: 70%;">🧸</button>
+      </div>
+
+      <div class="orb-hud">
+        <span id="orb-progress" class="pill-badge">0 / 5 Bubble Kebuka</span>
+        <div class="glass-card orb-message-box">
+          <h3 id="orb-title">Tap salah satu bubble di atas</h3>
+          <p id="orb-message">Setiap bubble nyimpen satu alasan kenapa kamu tuh selalu asik dan punya vibe tersendiri.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: COQUETTE BIRTHDAY CAKE -->
+    <section id="chapter-cake" class="chapter reveal-section">
+      <span class="eyebrow">CHAPTER 03 • MAKE A WISH SAYANGGKUU</span>
+      <h2 class="section-title">Make a Wish &amp; Tiup Lilinnya 🎂</h2>
+      <p class="section-desc">Bisa tiup langsung ke mic HP kamu, atau tahan tombol di bawah pakai jempol.</p>
+
+      <div class="cake-stage">
+        <canvas id="flame-canvas" width="220" height="145"></canvas>
+        <div class="cake-illustration">
+          <div class="candle-body">
+            <div class="candle-stripe"></div>
+          </div>
+          <div class="cake-tier tier-top">
+            <div class="icing-drip"></div>
+            <div class="mini-bow">🎀</div>
+          </div>
+          <div class="cake-tier tier-bottom">
+            <div class="ribbon-band"></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <div class="blow-controls">
+        <div class="blow-meter-track">
+          <div id="blow-meter-fill" class="blow-meter-fill"></div>
+        </div>
+        <div class="blow-btn-group">
+          <button id="btn-mic-blow" class="glass-btn" type="button">🎙️ Pakai Mic HP</button>
+          <button id="btn-hold-blow" class="primary-cta" type="button">🌬️ Tahan Jempol Buat Tiup</button>
+          <button id="btn-relight" class="glass-btn hidden" type="button">🔥 Nyalain Lilinnya Lagi</button>
+        </div>
+        <p id="cake-status" class="status-note">Lilin masih nyala — jangan lupa berdoa dulu sebelum ditiup!</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: 3D TILT POLAROID SCRAPBOOK -->
+    <section id="chapter-polaroid" class="chapter reveal-section">
+      <span class="eyebrow">CHAPTER 04 • CORE MEMORIES</span>
+      <h2 class="section-title">Vibe Check: Ara Edition 📸</h2>
+      <p class="section-desc">Geser jari di atas kartu Polaroid buat lihat efek 3D-nya (foto/video bisa diganti di Studio).</p>
+
+      <div class="polaroid-grid">
+        <article class="polaroid-card" data-index="0">
+          <div class="polaroid-glare"></div>
+          <div class="polaroid-media">
+            <canvas class="polaroid-art" data-art="0" width="320" height="320"></canvas>
+            <img class="polaroid-img hidden" alt="Polaroid 1" />
+            <video class="polaroid-video hidden" loop muted playsinline></video>
+          </div>
+          <p class="polaroid-caption">Birthday Girl Energy 🎀🐾</p>
+        </article>
+
+        <article class="polaroid-card" data-index="1">
+          <div class="polaroid-glare"></div>
+          <div class="polaroid-media">
+            <canvas class="polaroid-art" data-art="1" width="320" height="320"></canvas>
+            <img class="polaroid-img hidden" alt="Polaroid 2" />
+            <video class="polaroid-video hidden" loop muted playsinline></video>
+          </div>
+          <p class="polaroid-caption">Strawberry Matcha Mood 🍓🍵</p>
+        </article>
+
+        <article class="polaroid-card" data-index="2">
+          <div class="polaroid-glare"></div>
+          <div class="polaroid-media">
+            <canvas class="polaroid-art" data-art="2" width="320" height="320"></canvas>
+            <img class="polaroid-img hidden" alt="Polaroid 3" />
+            <video class="polaroid-video hidden" loop muted playsinline></video>
+          </div>
+          <p class="polaroid-caption">Main Character Era ✨🌙</p>
+        </article>
+
+        <article class="polaroid-card" data-index="3">
+          <div class="polaroid-glare"></div>
+          <div class="polaroid-media">
+            <canvas class="polaroid-art" data-art="3" width="320" height="320"></canvas>
+            <img class="polaroid-img hidden" alt="Polaroid 4" />
+            <video class="polaroid-video hidden" loop muted playsinline></video>
+          </div>
+          <p class="polaroid-caption">Leveling Up Every Year 🌷</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: WAX LETTER, PINK GACHAPON & BIRTHDAY RECEIPT -->
+    <section id="chapter-finale" class="chapter reveal-section">
+      <span class="eyebrow">CHAPTER 05 • KEEPSAKE</span>
+      <h2 class="section-title">Surat, Gachapon &amp; Struk Ultah 💌</h2>
+
+      <div class="finale-grid">
+        <!-- Wax-Sealed Letter -->
+        <div class="envelope-stage">
+          <div id="envelope-box" class="envelope-box" role="button" tabindex="0">
+            <div class="envelope-flap"></div>
+            <div id="wax-seal" class="wax-seal">A</div>
+            <article class="letter-sheet">
+              <h3 id="letter-recipient">Dear Araa,</h3>
+              <div id="letter-body" class="letter-content">
+                <p>Happy birthday sayaangg! Disini aku ngga perlu kasi kata-kata puitis, intinya hari-hari selalu kerasa jauh lebih seru dan hangat semenjak ada kamu.</p>
+                <p>Semoga di umur yang baru ini makin banyak hal baik yang dateng tanpa diduga, semua rencana yang lagi kamu susun dilancarinn, dan kamu selalu dikelilingi orang-orang yang baik dan tulus.</p>
+                <p>Tetap jadi Araa yang asikk, apa adanya, dan tetap menjadi Araa yang kusayang bangett ini. 🤍</p>
+              </div>
+              <p id="letter-sender" class="letter-sign">— From a man who always supports you in everything </p>
+            </article>
+          </div>
+          <p class="hint-text">Tap segel lilin <strong>"A"</strong> buat buka suratnya</p>
+        </div>
+
+        <!-- Pink Gachapon -->
+        <div class="gachapon-stage glass-card">
+          <div class="gacha-dome">
+            <span class="gacha-ball ball-1"></span>
+            <span class="gacha-ball ball-2"></span>
+            <span class="gacha-ball ball-3"></span>
+            <span class="gacha-ball ball-4"></span>
+            <span class="gacha-ball ball-5"></span>
+          </div>
+          <div class="gacha-base">
+            <button id="gacha-crank" class="gacha-crank" type="button" aria-label="Putar Tuas">
+              <span class="crank-bar"></span>
+            </button>
+            <button id="btn-spin-gacha" class="primary-cta small-cta" type="button">
+              🎰 Putar Gachapon Hadiah
+            </button>
+          </div>
+          <div class="gacha-result">
+            <span class="capsule-badge">VOUCHER KHUSUS ARA</span>
+            <h4 id="gacha-prize-title">Siap Diputar!</h4>
+            <p id="gacha-prize-desc">Tap tombol buat keluarin kapsul hadiah yang bisa kamu klaim pas kita ketemu nanti.</p>
+          </div>
+        </div>
+
+        <!-- Aesthetic Birthday Receipt -->
+        <div class="receipt-stage">
+          <div class="receipt-paper" id="receipt-preview">
+            <p class="receipt-brand">ARA'S UNIVERSE MART</p>
+            <p class="receipt-sub">SPECIAL BIRTHDAY RECEIPT</p>
+            <div class="receipt-divider">--------------------------------</div>
+            <div class="receipt-row"><span>01. LEVEL UP AGE</span><span>+1 YR</span></div>
+            <div class="receipt-row"><span>02. MAIN CHARACTER VIBE</span><span>100%</span></div>
+            <div class="receipt-row"><span>03. PRETTY &amp; CUTE</span><span>UNLIMITED</span></div>
+            <div class="receipt-row"><span>04. OVERTHINKING TAX</span><span>-Rp 0</span></div>
+            <div class="receipt-row"><span>05. SWEET TREATS PASS</span><span>FREE</span></div>
+            <div class="receipt-divider">--------------------------------</div>
+            <div class="receipt-row total"><span>TOTAL HAPPINESS</span><span>INFINITE</span></div>
+            <p class="receipt-barcode">|||| || ||| |||| | ||| |||| ||</p>
+            <p class="receipt-foot">THANK YOU FOR EXISTING 🎀</p>
+          </div>
+          <button id="btn-save-receipt" class="glass-btn full-width" type="button">
+            🧾 Simpan Struk ke Galeri (.png)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STUDIO & ASSETS DRAWER -->
+  <div id="studio-backdrop" class="studio-backdrop hidden"></div>
+  <aside id="studio-drawer" class="studio-drawer hidden">
+    <div class="studio-header">
+      <h3>⚙️ Studio &amp; Bahan</h3>
+      <button id="btn-close-studio" class="glass-btn" type="button">✕</button>
+    </div>
+
+    <div class="studio-tabs">
+      <button class="tab-btn active" data-tab="media" type="button">🎬 Video &amp; Bahan</button>
+      <button class="tab-btn" data-tab="text" type="button">✍️ Edit Teks</button>
+      <button class="tab-btn" data-tab="export" type="button">⬇️ Download Aset</button>
+    </div>
+
+    <!-- Tab 1: Upload Video Recap & Media -->
+    <div class="tab-panel active" data-panel="media">
+      <div class="studio-block highlight-block">
+        <h4>🎬 Video Recap Utama (Chapter 1)</h4>
+        <p class="mini-note">Pilih file <code>.mp4</code> editan kamu buat diputar pas klik <strong>Play Video Recap</strong> (atau simpan permanen di folder <code>assets/recap.mp4</code>).</p>
+        <input id="upload-recap-video" type="file" accept="video/mp4,video/webm,video/quicktime" />
+      </div>
+
+      <div class="studio-block">
+        <h4>🎵 Musik Latar Babak 2–5 (.mp3)</h4>
+        <p class="mini-note">Otomatis aktif setelah video recap selesai diputar.</p>
+        <input id="upload-mp3" type="file" accept="audio/*" />
+      </div>
+
+      <div class="studio-block">
+        <h4>🖼️ Foto / Video Polaroid (.png / .jpg / .mp4)</h4>
+        <p class="mini-note">Pilih slot Polaroid lalu masukin foto atau video singkat.</p>
+        <select id="polaroid-slot-select">
+          <option value="0">Polaroid 1 — Birthday Girl Energy</option>
+          <option value="1">Polaroid 2 — Strawberry Matcha</option>
+          <option value="2">Polaroid 3 — Main Character Era</option>
+          <option value="3">Polaroid 4 — Leveling Up</option>
+        </select>
+        <input id="upload-media" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" />
+        <button id="btn-reset-media" class="glass-btn full-width" type="button">Balikin Polaroid ke Ilustrasi Bawaan</button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Edit Teks -->
+    <div class="tab-panel" data-panel="text">
+      <label class="field-label">Judul Hero
+        <input id="input-name" type="text" value="For Ara" />
+      </label>
+      <label class="field-label">Subjudul Video Recap
+        <input id="input-subtitle" type="text" value="Sebelum lanjut ke kejutan lainnya, tonton dulu video recap spesial buat kamu ini ya!" />
+      </label>
+      <label class="field-label">Isi Surat (Pisah paragraf pakai Enter)
+        <textarea id="input-letter" rows="6">Happy birthday sayaangg! Disini aku ngga perlu kasi kata-kata puitis, intinya hari-hari selalu kerasa jauh lebih seru dan hangat semenjak ada kamu.
+
+Semoga di umur yang baru ini makin banyak hal baik yang dateng tanpa diduga, semua rencana yang lagi kamu susun dilancarinn, dan kamu selalu dikelilingi orang-orang yang baik dan tulus.
+
+Tetap jadi Araa yang asikk, apa adanya, dan tetap menjadi Araa yang kusayang bangett ini. 🤍</textarea>
+      </label>
+      <label class="field-label">Nareswara Jovan Pamungkas
+        <input id="input-sender" type="text" value="— Dari seseorang yang selalu dukung kamu" />
+      </label>
+      <button id="btn-apply-text" class="primary-cta full-width" type="button">Terapkan Teks</button>
+    </div>
+
+    <!-- Tab 3: Download Aset -->
+    <div class="tab-panel" data-panel="export">
+      <p class="mini-note">Download bahan siap pakai langsung ke HP/laptop kamu:</p>
+      <button id="btn-dl-poster" class="glass-btn full-width" type="button">🖼️ Download Poster Pink Ultah (.png)</button>
+      <button id="btn-dl-sticker" class="glass-btn full-width" type="button">🐱 Download Stiker Kucing Pita (.png)</button>
+      <button id="btn-dl-receipt" class="glass-btn full-width" type="button">🧾 Download Struk Ulang Tahun (.png)</button>
+      <button id="btn-dl-audio" class="glass-btn full-width" type="button">🎶 Download Melodi Music-Box (.wav)</button>
+      <button id="btn-dl-video" class="primary-cta full-width" type="button">🎬 Download Video Bumper (.webm)</button>
+      <p id="export-status" class="status-note"></p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
